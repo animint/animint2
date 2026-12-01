@@ -82,11 +82,15 @@ test_that("href stays exact during a selector duration", {
     "https://github.com/Rdatatable/data.table/commit/", sha.df$commit)
   viz <- list(
     select=ggplot()+
-      geom_point(aes(1, commit, id=commit),
-                 clickSelects="commit", data=sha.df),
+      geom_point(aes(
+        1, commit, id=commit),
+        clickSelects="commit", 
+        data=sha.df),
     sha=ggplot()+
-      geom_text(aes(0, 0, label=commit, href=href, key=1),
-                showSelected="commit", data=sha.df),
+      geom_text(aes(
+        0, 0, label=commit, href=href, key=1),
+        showSelected="commit",
+        data=sha.df),
     duration=list(commit=3000),
     first=list(commit=sha.df$commit[[1]]))
   info <- animint2HTML(viz)
