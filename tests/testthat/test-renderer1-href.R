@@ -74,7 +74,7 @@ test_that("aes(href) works with geom_polygon", {
   expect_links(info$html, expected.vec)
 })
 
-test_that("href stays exact during a selector duration", {
+test_that("href stays exact during a selector duration with geom_text", {
   sha.df <- data.frame(
     commit=c("1685a3b47d48f323afeae589545f7cbb7717ec28", "263b53e50241914a22f7ba6a139b52162c9d7927"),
     stringsAsFactors=FALSE)
@@ -98,3 +98,64 @@ test_that("href stays exact during a selector duration", {
   clickID(sha.df$commit[[2]])
   expect_links(getHTML(), sha.df$href[[2]])
 })
+
+test_that("href stays exact during a selector duration with geom_point", {
+  sha.df <- data.frame(
+    commit=c("1685a3b47d48f323afeae589545f7cbb7717ec28", "263b53e50241914a22f7ba6a139b52162c9d7927"),
+    x=c(1, 2),
+    stringsAsFactors=FALSE)
+  sha.df$href <- paste0(
+    "https://github.com/Rdatatable/data.table/commit/", sha.df$commit)
+  viz <- list(
+    select=ggplot()+
+      geom_point(aes(
+        1, commit, id=commit),
+        clickSelects="commit", 
+        data=sha.df),
+    sha=ggplot()+
+      geom_point(aes(
+        x, 0, href=href, key=1),
+        showSelected="commit",
+        data=sha.df),
+    duration=list(commit=3000),
+    first=list(commit=sha.df$commit[[1]]))
+  info <- animint2HTML(viz)
+  expect_links(info$html, sha.df$href[[1]])
+  clickID(sha.df$commit[[2]])
+  expect_links(getHTML(), sha.df$href[[2]])
+})
+
+test_that("href stays exact during a selector duration with geom_polygon", {
+  sha.df <- data.frame(
+    commit=c("1685a3b47d48f323afeae589545f7cbb7717ec28", "263b53e50241914a22f7ba6a139b52162c9d7927"),
+    stringsAsFactors=FALSE)
+  sha.df$href <- paste0(
+    "https://github.com/Rdatatable/data.table/commit/", sha.df$commit)
+  polygon.df <- data.frame(
+    commit=rep(sha.df$commit, each=4),
+    x=rep(c(0, 1, 1, 0), 2),
+    y=rep(c(0, 0, 1, 1), 2),
+    stringsAsFactors=FALSE
+  )
+  polygon.df$href <- paste0(
+    "https://github.com/Rdatatable/data.table/commit/",
+    polygon.df$commit)
+  viz <- list(
+    select=ggplot()+
+      geom_point(aes(
+        1, commit, id=commit),
+        clickSelects="commit", 
+        data=sha.df),
+    sha=ggplot()+
+      geom_polygon(aes(
+        x, y, group=commit, href=href, key=commit),
+        showSelected="commit",
+        data=polygon.df),
+    duration=list(commit=3000),
+    first=list(commit=sha.df$commit[[1]]))
+  info <- animint2HTML(viz)
+  expect_links(info$html, sha.df$href[[1]])
+  clickID(sha.df$commit[[2]])
+  expect_links(getHTML(), sha.df$href[[2]])
+})
+
