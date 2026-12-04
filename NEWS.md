@@ -1,3 +1,7 @@
+# Changes in version 2026.11.27
+
+- Fixed broken links when `aes(href)` is used with `showSelected` across geoms (issue #348) Thanks @nishita-shah1
+
 # Changes in version 2026.11.18
 
 - Renderer tooltip tests hover by element id through `tooltipID()` (issue #329). Thanks @nishita-shah1
