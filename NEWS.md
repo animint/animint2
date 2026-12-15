@@ -1,6 +1,6 @@
 # Changes in version 2026.11.27
-
-- Fixed broken links when `aes(href)` is used with `showSelected` across geoms (issue #348) Thanks @nishita-shah1
+ 
+- Fixed broken links when `aes(href)` is used with `showSelected` across geoms. The issue occurs when the URL contains numeric portions that change between selections, such as commit SHAs or numeric IDs. The old update logic could interpolate these numbers and produce an incorrect URL. URLs without changing numeric portions are unaffected. The fix applies both with and without selector duration (issue #348). Thanks @nishita-shah1
 
 # Changes in version 2026.11.18
 

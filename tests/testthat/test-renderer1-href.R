@@ -74,12 +74,14 @@ test_that("aes(href) works with geom_polygon", {
   expect_links(info$html, expected.vec)
 })
 
+sha.df <- data.frame(
+  commit=c("1685a3b47d48f323afeae589545f7cbb7717ec28", "263b53e50241914a22f7ba6a139b52162c9d7927"),
+  x=c(1,2),
+  stringsAsFactors=FALSE)
+sha.df$href <- paste0(
+  "https://github.com/Rdatatable/data.table/commit/", sha.df$commit)
+
 test_that("href stays exact during a selector duration with geom_text", {
-  sha.df <- data.frame(
-    commit=c("1685a3b47d48f323afeae589545f7cbb7717ec28", "263b53e50241914a22f7ba6a139b52162c9d7927"),
-    stringsAsFactors=FALSE)
-  sha.df$href <- paste0(
-    "https://github.com/Rdatatable/data.table/commit/", sha.df$commit)
   viz <- list(
     select=ggplot()+
       geom_point(aes(
@@ -100,12 +102,6 @@ test_that("href stays exact during a selector duration with geom_text", {
 })
 
 test_that("href stays exact during a selector duration with geom_point", {
-  sha.df <- data.frame(
-    commit=c("1685a3b47d48f323afeae589545f7cbb7717ec28", "263b53e50241914a22f7ba6a139b52162c9d7927"),
-    x=c(1, 2),
-    stringsAsFactors=FALSE)
-  sha.df$href <- paste0(
-    "https://github.com/Rdatatable/data.table/commit/", sha.df$commit)
   viz <- list(
     select=ggplot()+
       geom_point(aes(
@@ -126,11 +122,6 @@ test_that("href stays exact during a selector duration with geom_point", {
 })
 
 test_that("href stays exact during a showSelected without a duration", {
-  sha.df <- data.frame(
-    commit=c("1685a3b47d48f323afeae589545f7cbb7717ec28", "263b53e50241914a22f7ba6a139b52162c9d7927"),
-    stringsAsFactors=FALSE)
-  sha.df$href <- paste0(
-    "https://github.com/Rdatatable/data.table/commit/", sha.df$commit)
   viz <- list(
     select=ggplot()+
       geom_point(aes(
