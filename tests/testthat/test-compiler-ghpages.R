@@ -39,6 +39,12 @@ test_that("error for invalid github_repo", {
   expect_error({
     animint2pages(viz, "")
   }, "github_repo must be a non-empty character string")
+  expect_error({
+    animint2pages(viz, ".")
+  }, "must not be '.' or '..'")
+  expect_error({
+    animint2pages(viz, "..")
+  }, "must not be '.' or '..'")
 })
 
 get_tsv <- function(L)Sys.glob(file.path(L$local_clone, "*tsv"))

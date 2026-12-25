@@ -48,7 +48,10 @@ animint2pages <- function(plot.list, github_repo, owner=NULL, commit_message = "
   if (grepl("/", github_repo, fixed = TRUE)) {
     stop("The github_repo argument should not contain '/'.")
   }
-  if (github_repo %in% c(".", "..") || !grepl("^[A-Za-z0-9._-]+$", github_repo, perl = TRUE)) {
+  if (github_repo %in% c(".", "..")) {
+    stop(sprintf("github_repo '%s' must not be '.' or '..'", github_repo))
+  }
+  if (!grepl("^[A-Za-z0-9._-]+$", github_repo, perl = TRUE)) {
     stop(sprintf(
       "github_repo '%s' must contain only ASCII letters, digits, '.', '_', or '-'",
       github_repo
