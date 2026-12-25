@@ -42,6 +42,18 @@ animint2pages <- function(plot.list, github_repo, owner=NULL, commit_message = "
       stop(sprintf("plot.list does not contain option named %s, which is required by animint2pages", opt))
     }
   }
+  if (!is.character(github_repo) || length(github_repo) != 1 || is.na(github_repo) || !nzchar(github_repo)) {
+    stop("github_repo must be a non-empty character string")
+  }
+  if (grepl("/", github_repo, fixed = TRUE)) {
+    stop("The github_repo argument should not contain '/'.")
+  }
+  if (github_repo %in% c(".", "..") || !grepl("^[A-Za-z0-9._-]+$", github_repo, perl = TRUE)) {
+    stop(sprintf(
+      "github_repo '%s' must contain only ASCII letters, digits, '.', '_', or '-'",
+      github_repo
+    ))
+  }
   ## Check for required packages
   for(pkg in c("gert", "gh")){
     if (!requireNamespace(pkg)) {
@@ -55,10 +67,6 @@ animint2pages <- function(plot.list, github_repo, owner=NULL, commit_message = "
   tryCatch({
     gitcreds::gitcreds_get()
   }, error = function(e) stop("A GitHub token is required to create and push to a new repository. \nTo create a GitHub token, follow these steps:\n1. Go to https://github.com/settings/tokens/new?scopes=repo&description=animint2pages\n2. Confirm your password if prompted.\n3. Ensure that the 'repo' scope is checked.\n4. Click 'Generate token' at the bottom of the page.\n5. Copy the generated token.\nAfter creating the token, you can set it up in your R environment by running: \nSys.setenv(GITHUB_PAT=\"yourGithubPAT\") \ngert::git_config_global_set(\"user.name\", \"yourUserName\") \ngert::git_config_global_set(\"user.email\", \"yourEmail\") \n"))
-  # Raise error if github_repo contains '/'
-  if (grepl("/", github_repo)) {
-    stop("The github_repo argument should not contain '/'.")
-  }
   # Check for existing repository
   if(is.null(owner)){
     whoami <- suppressMessages(gh::gh_whoami())
