@@ -26,6 +26,27 @@ test_that("error for viz with no source", {
   }, "plot.list does not contain option named source, which is required by animint2pages")
 })
 
+test_that("error for invalid github_repo", {
+  expect_error({
+    animint2pages(viz, "2026-09-16-échantillons-pour-régression")
+  }, "must contain only ASCII letters")
+  expect_error({
+    animint2pages(viz, "repo with spaces")
+  }, "must contain only ASCII letters")
+  expect_error({
+    animint2pages(viz, "owner/repo")
+  }, "The github_repo argument should not contain '/'.")
+  expect_error({
+    animint2pages(viz, "")
+  }, "github_repo must be a non-empty character string")
+  expect_error({
+    animint2pages(viz, ".")
+  }, "must not be '.' or '..'")
+  expect_error({
+    animint2pages(viz, "..")
+  }, "must not be '.' or '..'")
+})
+
 get_tsv <- function(L)Sys.glob(file.path(L$local_clone, "*tsv"))
 expect_Capture <- function(L){
   expect_gt(file.size(file.path(L$local_clone,"Capture.PNG")), 0)
