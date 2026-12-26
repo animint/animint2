@@ -79,7 +79,9 @@ Description: Functions are provided for defining animated,
  describes the concepts implemented.
 Depends:
     R (>= 3.4.0)
+LinkingTo: Rcpp
 Imports:
+    Rcpp,
     servr,
     digest,
     RJSONIO,
@@ -122,6 +124,7 @@ License: GPL-3
 Encoding: UTF-8
 LazyData: true
 Collate:
+    'RcppExports.R'
     'gganimintproto.r'
     'aaa-.r'
     'aes-calculated.r'

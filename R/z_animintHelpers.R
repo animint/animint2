@@ -774,6 +774,8 @@ getTextSize <- function(element.name, theme){
 ##' @param vars character vector of chunk variable names to split on.
 ##' @return a list of common and varied data to save, or NULL if there is
 ##' no common data.
+##' @useDynLib animint2, .registration = TRUE
+##' @importFrom Rcpp evalCpp
 ##' @importFrom stats na.omit
 ##' @import data.table
 getCommonChunk <- function(built, chunk.vars, aes.list){
@@ -813,7 +815,13 @@ getCommonChunk <- function(built, chunk.vars, aes.list){
   groups_in_several_ss <- ss_count_dt[showSelected_values>1]
   if(nrow(groups_in_several_ss)==0)return(NULL)
   common_value_dt <- data.table(col.name=col.name.vec)[, {
-    built[, {
+    column <- built[[col.name]]
+    if(!is.object(column) && typeof(column) %in% c("double", "integer", "logical")){
+      compared <- common_chunks_cpp(
+        column, group_size_dt$size, ss_count_dt$showSelected_values)
+      data.table(group=ss_count_dt$group, common=compared$common,
+                 is.common=compared$is.common)
+    }else built[, {
       group_dt <- .SD[, list(value_list=list(get(col.name))), by=chunk.vars]
       lvec <- sapply(group_dt$value_list, length)
       value.vec <- unlist(group_dt$value_list)
