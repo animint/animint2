@@ -29,6 +29,23 @@ test.list <- atime::atime_test_list(
       paste0('useDynLib(', new.Package))
     unlink(file.path(new.pkg.path, "man", "*")) # to avoid broken Sexpr https://github.com/animint/animint2/issues/340
   },
+  "getCommonChunk numeric polygons #258"=atime::atime_test(
+    expr={
+      result <- animint2:::getCommonChunk(
+        data.table::copy(built), "selected", list(group="group"))
+      stopifnot(!is.null(result), nrow(result$common) == 4*N)
+    },
+    setup={
+      built <- data.table::data.table(
+        group=rep(seq_len(N), each=20),
+        selected=rep(rep(1:5, each=4), N),
+        x=rep(c(0, 1, 1, 0), N*5),
+        y=rep(c(0, 0, 1, 1), N*5),
+        fill=rep(rep(1:5, each=4), N))
+    },
+    seconds.limit=0.1,
+    Slow="a938bfda0df4a8e8a337b1321fa294708895c47b"
+  ),
   ## Adapted from https://github.com/animint/animint2/issues/235#issuecomment-3342083861
   "getCommonChunk improved in #238"=atime::atime_test(
     expr=animint2:::getCommonChunk(built, "showSelected", list(group="group")),
