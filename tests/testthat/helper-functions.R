@@ -10,7 +10,7 @@ acontext <- function(...){
   context(...)
 }
 
-## Parse the first occurance of pattern from each of several strings
+## Parse the first occurrence of pattern from each of several strings
 ## using (named) capturing regular expressions, returning a matrix
 ## (with column names).
 str_match_perl <- function(string,pattern){
@@ -30,7 +30,7 @@ str_match_perl <- function(string,pattern){
   result
 }
 
-## Parse several occurances of pattern from each of several strings
+## Parse several occurrences of pattern from each of several strings
 ## using (named) capturing regular expressions, returning a list of
 ## matrices (with column names).
 str_match_all_perl <- function(string,pattern){

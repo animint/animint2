@@ -30,7 +30,7 @@ plist <- list(
 animint2dir(plist, "tour", open.browser = FALSE)
 servr::httd("tour")
 
-# TODO: how can we acheive the same effect without computing all projections apriori?
+# TODO: how can we achieve the same effect without computing all projections apriori?
 # POSSIBLE SOLUTIONS:
 # (1) Make animint smart enough to transition after receiving new data from remote R session.
 # (2) Reimplement tourr in JavaScript (lol)

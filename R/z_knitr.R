@@ -70,7 +70,7 @@ renderAnimint <- function(expr, env = parent.frame(), quoted = FALSE) {
   # this will tell knitr how to place animint into an interactive document
   # implementation is similar to htmlwidgets::shinyRenderWidget
   # we can't use that in our case since we must call animint2dir
-  # everytime shiny calls renderFunc
+  # every time shiny calls renderFunc
   renderFunc <- function(shinysession, name, ...) {
     val <- func()
     tmp <- tempfile()

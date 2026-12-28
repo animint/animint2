@@ -108,7 +108,7 @@ to map an arbitrary range to between 0 and 1.}
 \description{
 \code{scale_*_gradient} creates a two colour gradient (low-high),
 \code{scale_*_gradient2} creates a diverging colour gradient (low-mid-high),
-\code{scale_*_gradientn} creats a n-colour gradient.
+\code{scale_*_gradientn} creates a n-colour gradient.
 }
 \details{
 Default colours are generated with \pkg{munsell} and

@@ -32,7 +32,7 @@ TIMEOUT_SECONDS <- 30
 #' @seealso \link{tests_run}
 #'
 tests_init <- function(dir = ".", ...) {
-  # try to exit out of previously initated processes
+  # try to exit out of previously initiated processes
   ex <- tests_exit()
   # start a non-blocking local file server under path/to/animint/tests/testhat
   testPath <- find_test_path(dir)

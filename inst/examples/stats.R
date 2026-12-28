@@ -15,7 +15,7 @@ viz <-
        counts=ggplot()+
        geom_point(aes(Species, individuals),
                   showSelected="id",
-### TODO: compute this stat in the renderer, to see the nummber of
+### TODO: compute this stat in the renderer, to see the number of
 ### currently selected points in each of the 3 classes.
                   stat="summary",
                   fun.y="sum",

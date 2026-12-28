@@ -33,7 +33,7 @@
 #' }
 #'
 #' @seealso \code{\link{stat_count}}, which counts the number of cases at each x
-#'   posotion, without binning. It is suitable for both discrete and continuous
+#'   position, without binning. It is suitable for both discrete and continuous
 #'   x data, whereas \link{stat_bin} is suitable only for continuous x data.
 #' @export
 #' @rdname geom_histogram

@@ -126,7 +126,7 @@ tooltip.xpath <- '//div[@class="animint-tooltip"]'
 test_that("animint-tooltip exists due to clickSelects", {
   tooltip_div <- getNodeSet(info$html, tooltip.xpath)
   expect_equal(length(tooltip_div), 1)
-  # check that the tooltip has initial opactity 0
+  # check that the tooltip has initial opacity 0
   opacity <- getStyleValue(getHTML(), tooltip.xpath, 'opacity')
   expect_identical(opacity, "0")
 })
@@ -297,7 +297,7 @@ test_that("changing problem downloads one chunk", {
 test_that("animint-tooltip exists due to clickSelects", {
   tooltip_div <- getNodeSet(info$html, tooltip.xpath)
   expect_equal(length(tooltip_div), 1)
-  # check that the tooltip has initial opactity 0
+  # check that the tooltip has initial opacity 0
   opacity <- getStyleValue(getHTML(), tooltip.xpath, 'opacity')
   expect_identical(opacity, "0")
 })

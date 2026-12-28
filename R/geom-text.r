@@ -93,7 +93,7 @@
 #' ggplot(data = df, aes(x, y, fill = grp, label = y)) +
 #'   geom_bar(stat = "identity", position = "dodge") +
 #'   geom_text(position = position_dodge(0.9))
-#' # Use you can't nudge and dodge text, so instead adjust the y postion
+#' # Use you can't nudge and dodge text, so instead adjust the y position
 #' ggplot(data = df, aes(x, y, fill = grp, label = y)) +
 #'   geom_bar(stat = "identity", position = "dodge") +
 #'   geom_text(aes(y = y + 0.05), position = position_dodge(0.9), vjust = 0)

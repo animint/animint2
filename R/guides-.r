@@ -79,7 +79,7 @@ update_guides <- function(p, guides) {
 #      here, one gdef for one scale
 #
 # 2. guides_merge()
-#      merge gdefs if they are overlayed
+#      merge gdefs if they are overlaid
 #      number of gdefs may be less than number of scales
 #
 # 3. guides_geom()

@@ -37,7 +37,7 @@ parsePlot <- function(meta, plot, plot.name){
   ## Now ggplot specifies panel.margin in 'pt' instead of 'lines'
   plot.info$panel_margin_lines <- pt.to.lines(theme.pars$panel.margin)
 
-  ## No legend if theme(legend.postion="none").
+  ## No legend if theme(legend.position="none").
   plot.info$legend <- if(theme.pars$legend.position != "none"){
     getLegendList(built)
   }
@@ -744,7 +744,7 @@ getLegendList <- function(plistextra){
 
   position <- theme$legend.position
   # locate guide argument in scale_*, and use that for a default.
-  # Note, however, that guides(colour = ...) has precendence! See https://gist.github.com/cpsievert/ece28830a6c992b29ab6
+  # Note, however, that guides(colour = ...) has precedence! See https://gist.github.com/cpsievert/ece28830a6c992b29ab6
   guides.args <- list()
   for(aes.name in c("colour", "fill")){
     aes.loc <- which(scales$find(aes.name))

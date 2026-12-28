@@ -562,7 +562,7 @@ issueSelectorWarnings <- function(geoms, selector.aes, duration){
     if(length(show.with.duration) && no.key){
       warning(
         "to ensure that smooth transitions are interpretable, ",
-        "aes(key) should be specifed for geoms with showSelected=",
+        "aes(key) should be specified for geoms with showSelected=",
         show.with.duration[1],
         ", problem: ", g.name)
     }
