@@ -2,7 +2,7 @@
 #'
 #' \code{scale_*_gradient} creates a two colour gradient (low-high),
 #' \code{scale_*_gradient2} creates a diverging colour gradient (low-mid-high),
-#' \code{scale_*_gradientn} creats a n-colour gradient.
+#' \code{scale_*_gradientn} creates a n-colour gradient.
 #'
 #' Default colours are generated with \pkg{munsell} and
 #' \code{mnsl(c("2.5PB 2/4", "2.5PB 7/10")}. Generally, for continuous

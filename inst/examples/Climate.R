@@ -43,7 +43,7 @@ clouds.high <- ggplot() +
             clickSelects="id", showSelected="time2", colour="grey")+ 
   scale_fill_gradient("Coverage", low="skyblue", high="white", limits=c(0, 75)) + 
   geom_path(data=countries, aes(x=long, y=lat, group=group)) + 
-  ggtitle("High Altitute Cloud Cover")+ 
+  ggtitle("High Altitude Cloud Cover")+ 
   theme(axis.line=element_blank(), axis.text=element_blank(), 
         axis.ticks=element_blank(), axis.title=element_blank())
 
@@ -52,7 +52,7 @@ clouds.mid <- ggplot() +
             clickSelects="id", showSelected="time2", colour="grey")+ 
   scale_fill_gradient("Coverage", low="skyblue", high="white", limits=c(0, 75)) + 
   geom_path(data=countries, aes(x=long, y=lat, group=group)) + 
-  ggtitle("Mid Altitute Cloud Cover")+ 
+  ggtitle("Mid Altitude Cloud Cover")+ 
   theme(axis.line=element_blank(), axis.text=element_blank(), 
         axis.ticks=element_blank(), axis.title=element_blank())
 
@@ -61,7 +61,7 @@ clouds.low <- ggplot() +
             clickSelects="id", showSelected="time2", colour="grey")+ 
   scale_fill_gradient("Coverage", low="skyblue", high="white", limits=c(0, 75)) + 
   geom_path(data=countries, aes(x=long, y=lat, group=group)) + 
-  ggtitle("Low Altitute Cloud Cover")+ 
+  ggtitle("Low Altitude Cloud Cover")+ 
   theme(axis.line=element_blank(), axis.text=element_blank(), 
         axis.ticks=element_blank(), axis.title=element_blank())
 

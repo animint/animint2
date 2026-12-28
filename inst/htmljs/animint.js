@@ -1735,7 +1735,7 @@ var setMultilineText = function(textElement, text) {
 
           eAppend = "g";
           eActions = function(groups) {
-            // Handle transitions seperately due to unique structure of geom_label_aligned
+            // Handle transitions separately due to unique structure of geom_label_aligned
             var transitionDuration = 0;
             if(selector_has_duration(selector_name)){
               transitionDuration = +Selectors[selector_name].duration || 0;
@@ -2795,7 +2795,7 @@ var setMultilineText = function(textElement, text) {
               text: s_info.levels
             };
           }
-          // setting up an array to contain the initally selected elements
+          // setting up an array to contain the initially selected elements
           var initial_selections = [];
           for(i in s_info.selected) {
             initial_selections[i] = s_name.concat("___", s_info.selected[i]);

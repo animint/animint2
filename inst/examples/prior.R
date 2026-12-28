@@ -20,7 +20,7 @@ priorBands <-
                   clickSelects="set",
                   data=prior$accuracy, size=4)+
        scale_colour_manual(values=c("Kernel logistic regression"="black",
-                             "Least squares probabalistic classifier"="white"))+
+                             "Least squares probabilistic classifier"="white"))+
        ylab(sqLab)+
        xlab("percent classification accuracy"),
        samples=ggplot()+

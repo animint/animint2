@@ -1,3 +1,7 @@
+# Changes in version 2026.12.28
+
+- Fixed spelling mistakes in comments, documentation, example titles, test names, and the error message for `aes(key)` with `showSelected`. Thanks @satyambitm
+
 # Changes in version 2026.11.27
  
 - Fixed broken links when `aes(href)` is used with `showSelected` across geoms. The issue occurs when the URL contains numeric portions that change between selections, such as commit SHAs or numeric IDs. The old update logic could interpolate these numbers and produce an incorrect URL. URLs without changing numeric portions are unaffected. The fix applies both with and without selector duration (issue #348). Thanks @nishita-shah1
@@ -264,7 +268,7 @@
 # Changes in version 2024.1.24 (PR#112)
 
 - move servr from Suggests to Imports, for more user-friendly installation / getting started for newbies (no need for separate install command for servr).
-- bugfix in compiler height_proportion computation, which occured in ggplots with space=free and both vertical/horizontal panels. Before the vertical panels were always the same size, now they can be different sizes.
+- bugfix in compiler height_proportion computation, which occurred in ggplots with space=free and both vertical/horizontal panels. Before the vertical panels were always the same size, now they can be different sizes.
 
 # Changes in version 2023.11.21
 
